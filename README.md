@@ -1,8 +1,8 @@
-# adaptive-memory
+# local-news-ai-memory
 
-An adaptive memory system for AI applications that learns from human feedback. Instead of naive reflection (which [degrades performance](https://arxiv.org/abs/2410.13266)), this system uses deterministic quality gates, AUDN reconciliation, and effectiveness-based decay to build reliable, long-term memory.
+An adaptive memory system for AI-powered local newsrooms that learns from human feedback. Instead of naive reflection (which [degrades performance](https://arxiv.org/abs/2410.13266)), this system uses deterministic quality gates, AUDN reconciliation, and effectiveness-based decay to build reliable, long-term institutional knowledge.
 
-Built for production use in an AI assistant processing 218,000+ emails. Extracted and generalized for reuse.
+Built for a one-person hyperlocal newsroom processing 218,000+ classified emails across 10K sender profiles. In local news, institutional knowledge — source relationships, editorial voice, communication preferences with city agencies — typically exists only in a single publisher's head. This system captures and preserves that knowledge by learning from how the publisher edits AI-generated drafts.
 
 ## Key Ideas
 
@@ -45,12 +45,12 @@ This outperforms pure vector or pure keyword search because semantic similarity 
 
 ### Scope Hierarchy
 
-Memories are scoped from most specific to most general:
+Memories are scoped from most specific to most general, mapping directly to local newsroom concepts:
 
-1. **sender** — Individual preferences ("David prefers casual tone")
-2. **organization** — Entity-level knowledge (survives contact turnover)
-3. **project** — Multi-stakeholder initiative context
-4. **global** — Universal patterns across all interactions
+1. **sender** — Individual source preferences ("Maria at HPD prefers informal tone, responds faster to short bullet-point emails")
+2. **organization** — Institutional knowledge that survives staff turnover ("CB4 meets second Wednesday monthly at Bushwick campus")
+3. **project** — Ongoing investigation context ("Bushwick rezoning — these stakeholders are connected, here's what we've confirmed so far")
+4. **global** — House style rules and universal editorial standards ("No em-dashes, no 'I hope this finds you well'")
 
 ### Effectiveness Formula
 
@@ -68,8 +68,8 @@ effectiveness = 0.6 * acceptance_rate + 0.4 * (1 - avg_edit_ratio)
 ### Zero-Dependency Demo (No Database, No API Keys)
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/adaptive-memory.git
-cd adaptive-memory
+git clone https://github.com/alecmeeeker/local-news-ai-memory.git
+cd local-news-ai-memory
 python demo/demo_feedback_loop.py
 ```
 

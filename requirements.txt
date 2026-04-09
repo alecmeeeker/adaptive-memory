@@ -1,0 +1,11 @@
+# Core - LLM reconciliation
+anthropic>=0.75.0
+
+# Core - embedding generation
+sentence-transformers>=3.0.0
+
+# Database
+psycopg[binary]>=3.2.0
+
+# Development
+pytest>=7.0.0
